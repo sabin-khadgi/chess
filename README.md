@@ -20,6 +20,17 @@ One computer runs the game server. It needs [Node.js](https://nodejs.org) 18 or 
 
 **Over the internet:** put this folder on any host that runs Node.js. The start command is `npm start`, and the server uses the `PORT` the host sets. Run a single instance, because games are kept in that server's memory.
 
+For example, on [Render](https://render.com), create a **Web Service** from this repository with:
+
+| Setting | Value |
+| --- | --- |
+| Language | Node |
+| Build command | `npm install` |
+| Start command | `npm start` |
+| Instance type | Free |
+
+A free Render server sleeps after 15 minutes without visitors and takes about a minute to wake. An open online game keeps it awake.
+
 Restarting the server ends all online games. A game is also removed an hour after both players disconnect.
 
 To use another port in PowerShell: `$env:PORT = 8080; node server.js`

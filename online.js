@@ -75,6 +75,12 @@ const Online = (() => {
 
   const credentials = () => ({ code: seat.code, token: seat.token });
 
+  // Free hosts put a server to sleep when no requests arrive for a while, which
+  // would end the game. Players may think for longer than that.
+  setInterval(() => {
+    if (seat) post('/api/act', { ...credentials(), type: 'ping' }).catch(() => { /* the stream reports problems */ });
+  }, 5 * 60 * 1000);
+
   function take(newSeat) {
     seat = newSeat;
     write(tab, seat);
