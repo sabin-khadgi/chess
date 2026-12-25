@@ -1,0 +1,13 @@
+{
+  "name": "two-player-chess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-player chess, on one computer or online with a join code",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

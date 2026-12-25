@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-player chess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="table" aria-label="Chess game">
+    <div class="player" id="player-top"></div>
+    <div class="board" id="board" role="group" aria-label="Chess board"></div>
+    <div class="player" id="player-bottom"></div>
+  </section>
+
+  <aside>
+    <p class="status" id="status" role="status"></p>
+    <p class="note" id="connection" role="status" hidden></p>
+    <section class="card" id="invite" aria-label="Invite your opponent" hidden>
+      <p>Give your opponent this code:</p>
+      <p class="code" id="invite-code"></p>
+      <div class="copy">
+        <input id="invite-link" readonly aria-label="Invite link">
+        <button id="copy">Copy link</button>
+      </div>
+    </section>
+    <section class="card" id="offer" aria-label="Offer" hidden>
+      <p id="offer-text" role="status"></p>
+      <div class="row" id="offer-buttons">
+        <button id="decline">Decline</button>
+        <button id="accept" class="primary">Accept</button>
+      </div>
+    </section>
+    <ol class="moves" id="moves" aria-label="Moves played" tabindex="0"></ol>
+    <div class="actions">
+      <button id="undo">Undo move</button>
+      <button id="flip">Flip board</button>
+      <button id="draw">Offer draw</button>
+      <button id="resign">Resign</button>
+      <button id="rematch" class="primary" hidden>Rematch</button>
+      <button id="new" class="primary">New game</button>
+    </div>
+    <label class="check" id="auto-flip-row"><input type="checkbox" id="auto-flip"> Turn the board to face whoever is moving</label>
+  </aside>
+</main>
+
+<dialog id="setup" aria-labelledby="setup-title">
+  <form method="dialog" id="setup-form">
+    <h1 id="setup-title">New game</h1>
+    <button type="button" id="rejoin" hidden></button>
+    <fieldset class="modes">
+      <legend>How are you playing?</legend>
+      <label><input type="radio" name="mode" value="local" checked> Two players on this device</label>
+      <label><input type="radio" name="mode" value="cpu"> Against the computer</label>
+      <label><input type="radio" name="mode" value="create"> Create online game</label>
+      <label><input type="radio" name="mode" value="join"> Join with a code</label>
+    </fieldset>
+    <label data-modes="local">White <input id="name-w" maxlength="20" placeholder="Player 1" autocomplete="off"></label>
+    <label data-modes="local">Black <input id="name-b" maxlength="20" placeholder="Player 2" autocomplete="off"></label>
+    <button type="button" id="swap" data-modes="local">Swap colours</button>
+    <label data-modes="join">Game code
+      <input id="join-code" class="code-input" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    </label>
+    <label data-modes="cpu">Level
+      <select id="level">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </label>
+    <label data-modes="cpu create join">Your name <input id="your-name" maxlength="20" autocomplete="off"></label>
+    <label data-modes="cpu create">Play as
+      <select id="color">
+        <option value="random">Random</option>
+        <option value="w">White</option>
+        <option value="b">Black</option>
+      </select>
+    </label>
+    <label data-modes="local cpu create">Clock
+      <select id="time">
+        <option value="0+0">No clock</option>
+        <option value="3+2">3 min, +2 s per move</option>
+        <option value="5+0">5 min</option>
+        <option value="10+0">10 min</option>
+        <option value="15+10">15 min, +10 s per move</option>
+        <option value="30+0">30 min</option>
+      </select>
+    </label>
+    <p class="error" id="setup-error" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" id="setup-cancel">Cancel</button>
+      <button class="primary" id="setup-submit">Start game</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="promotion" aria-labelledby="promotion-title">
+  <h2 id="promotion-title">Promote pawn to</h2>
+  <div class="row" id="promotion-choices"></div>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-text">
+  <h2 id="confirm-text"></h2>
+  <form method="dialog" class="row">
+    <button value="no" id="confirm-no"></button>
+    <button value="yes" id="confirm-yes" class="primary"></button>
+  </form>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="online.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
